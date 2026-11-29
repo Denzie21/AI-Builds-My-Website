@@ -10,6 +10,7 @@ Route::get('/sites/{slug}',[C::class,'publicSite'])->name('public.site');
 Route::get('/sites/{slug}/photo/{index}',[C::class,'photo'])->whereNumber('index')->name('public.photo');
 Route::post('/sites/{slug}/inquiries',[WebsiteInquiryController::class,'store'])->middleware('throttle:5,1')->name('public.inquiries.store');
 Route::middleware('auth')->group(function(){
+ Route::post('/projects/{id}/design',[\App\Http\Controllers\WebsiteController::class,'saveDesign'])->name('projects.design');
  Route::get('/projects/{id}/inquiries',[WebsiteInquiryController::class,'index'])->name('projects.inquiries');
  Route::post('/logout',[C::class,'logout']);
  Route::post('/projects',[C::class,'create']);
